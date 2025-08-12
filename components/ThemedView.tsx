@@ -1,4 +1,4 @@
-import { View, type ViewProps } from 'react-native';
+import { ImageBackground, type ViewProps } from 'react-native';
 
 import { useThemeColor } from '@/hooks/useThemeColor';
 
@@ -7,8 +7,17 @@ export type ThemedViewProps = ViewProps & {
   darkColor?: string;
 };
 
-export function ThemedView({ style, lightColor, darkColor, ...otherProps }: ThemedViewProps) {
+export function ThemedView({ children, style, lightColor, darkColor, ...otherProps }: ThemedViewProps) {
   const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, 'background');
-
-  return <View style={[{ backgroundColor }, style]} {...otherProps} />;
+  return (
+    <ImageBackground
+      source={require('@/assets/images/aslan-arkaplan.jpg')}
+      resizeMode="cover"
+      style={[{ flex: 1, backgroundColor }, style]}
+      imageStyle={{ opacity: 0.9 }}
+      {...otherProps}
+    >
+      {children}
+    </ImageBackground>
+  );
 }

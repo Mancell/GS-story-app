@@ -1,75 +1,56 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/HelloWave';
+import { HomeHeader } from '@/components/home/HomeHeader';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { StoriesList } from '@/components/stories/StoriesList';
+import type { StoryItem } from '@/components/stories/types';
+import { StyleSheet, View } from 'react-native';
 
 export default function HomeScreen() {
+  const stories: StoryItem[] = [
+    {
+      id: '1',
+      title: '19.05 Ana Haber',
+      image: require('@/assets/images/Adsız-tasarım.jpg'),
+      segments: [
+        { id: '1a', uri: require('@/assets/images/Adsız-tasarım.jpg') },
+        { id: '1b', uri: require('@/assets/images/Adsız-tasarım-2.jpg') },
+      ],
+    },
+    {
+      id: '2',
+      title: 'Günün Sorusu',
+      image: require('@/assets/images/Adsız-tasarım-3.jpg'),
+      segments: [
+        { id: '2a', uri: require('@/assets/images/Adsız-tasarım-3.jpg') },
+      ],
+    },
+    {
+      id: '3',
+      title: '6 Temmuz Antrenman',
+      image: require('@/assets/images/Adsız-tasarım-4.jpg'),
+      segments: [
+        { id: '3a', uri: require('@/assets/images/Adsız-tasarım-4.jpg') },
+        { id: '3b', uri: require('@/assets/images/3AA49E76-D753-4F77-B20C-5B9B479517A6_4_5005_c.jpeg') },
+      ],
+    },
+    {
+      id: '4',
+      title: '4 Temmuz Antrenman',
+      image: require('@/assets/images/Adsız-tasarım-2.jpg'),
+      segments: [
+        { id: '4a', uri: require('@/assets/images/95D7D8CA-FC9E-4C04-BEB1-DD0EF1530B74_4_5005_c.jpeg') },
+      ],
+    },
+  ];
+
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
+      headerBackgroundColor={{ light: 'transparent', dark: 'transparent' }}
+      headerImage={<HomeHeader />}>
+      <View>
+        <StoriesList data={stories} />
+      </View>
     </ParallaxScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+const styles = StyleSheet.create({});
